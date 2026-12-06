@@ -1,0 +1,4 @@
+# flatpak-external-data-checker can't preserve formatting when YAML anchors are present.
+# Use a large line-length limit to prevent line wrapping.
+[*.yaml]
+max_line_length=200
