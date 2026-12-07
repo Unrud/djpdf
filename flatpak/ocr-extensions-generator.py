@@ -27,7 +27,7 @@ def main():
                 {f'{BASE_ID}.{camel_name}': None},
                 default_flow_style=False,
                 width=200,
-            ).removesuffix(" null\n"),
+            ).removesuffix(' null\n'),
             yaml.dump(
                 {
                     'directory': f'{EXTENSIONS_RELPATH}/{camel_name}',
@@ -37,7 +37,7 @@ def main():
                 },
                 default_flow_style=True,
                 width=200,
-            ).removesuffix("\n"),
+            ).removesuffix('\n'),
         )
 
 
