@@ -35,6 +35,9 @@ parts:
     source: https://github.com/agl/jbig2enc/archive/refs/tags/0.32.tar.gz
     source-type: tar
     source-checksum: sha256/5b3b1c48617e5b1608f916a78038ea867a2c9eb20c2ff34a78a48a243f655c2a
+    build-environment:
+      # WORKAROUND: The kde-neon-6 compiler is broken and missing required files. Use the base GCC.
+      - CC: /usr/bin/gcc
     autotools-configure-parameters:
       # WORKAROUND: Install to /usr instead of /usr/local because it's not in search paths
       - --prefix=/usr
@@ -54,6 +57,9 @@ parts:
     source: https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-37.tar.gz
     source-type: tar
     source-checksum: sha256/197726f9d5834a74efcf31846edcada92ff9a939045916c1a2b267d5830fadb0
+    build-environment:
+      # WORKAROUND: The kde-neon-6 compiler is broken and missing required files. Use the base GCC.
+      - CC: /usr/bin/gcc
     autotools-configure-parameters:
       # WORKAROUND: Install to /usr instead of /usr/local because it's not in search paths
       - --prefix=/usr
