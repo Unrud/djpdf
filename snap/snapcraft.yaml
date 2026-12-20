@@ -54,9 +54,9 @@ parts:
 
   imagemagick:
     plugin: autotools
-    source: https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-37.tar.gz
+    source: https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-38.tar.gz
     source-type: tar
-    source-checksum: sha256/197726f9d5834a74efcf31846edcada92ff9a939045916c1a2b267d5830fadb0
+    source-checksum: sha256/87b7fa4c3190143d77acf1ecf0006f2ac8b492bccbab018f7189ed0cc82e1605
     build-environment:
       # WORKAROUND: The kde-neon-6 compiler is broken and missing required files. Use the base GCC.
       - CC: /usr/bin/gcc
@@ -82,8 +82,8 @@ parts:
 
   tesseract:
     plugin: autotools
-    source: https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.5.tar.gz
-    source-checksum: sha256/b02cf6f37cfc95be5bf7e4b2d39e51997b1ac41f7beb4e2bd16777bb67561c79
+    source: https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.6.tar.gz
+    source-checksum: sha256/0344a7f4dee60cb59aa3898537db71e704657e7ed5d1ab3d4abf21f15c8a6cdd
     autotools-configure-parameters:
       # WORKAROUND: Fake installation location to find dependencies at runtime
       - --prefix=/snap/djpdf/current/usr

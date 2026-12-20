@@ -216,8 +216,8 @@ modules:
   - name: imagemagick
     sources:
       - type: archive
-        url: https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-37.tar.gz
-        sha256: 197726f9d5834a74efcf31846edcada92ff9a939045916c1a2b267d5830fadb0
+        url: https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-38.tar.gz
+        sha256: 87b7fa4c3190143d77acf1ecf0006f2ac8b492bccbab018f7189ed0cc82e1605
         x-checker-data:
           type: json
           url: https://api.github.com/repos/ImageMagick/ImageMagick/releases/latest
@@ -242,8 +242,8 @@ modules:
   - name: tesseract
     sources:
       - type: archive
-        url: https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.5.tar.gz
-        sha256: b02cf6f37cfc95be5bf7e4b2d39e51997b1ac41f7beb4e2bd16777bb67561c79
+        url: https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.6.tar.gz
+        sha256: 0344a7f4dee60cb59aa3898537db71e704657e7ed5d1ab3d4abf21f15c8a6cdd
         x-checker-data:
           type: json
           url: https://api.github.com/repos/tesseract-ocr/tesseract/releases/latest
