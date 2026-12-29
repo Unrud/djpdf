@@ -541,7 +541,7 @@ class QmlPagesModel(QAbstractListModel):
             stdout_buffer += p.readAllStandardOutput().data()
             *messages, stdout_buffer = stdout_buffer.split(b"\n")
             for message in messages:
-                progress = json.loads(messages[-1].decode(sys.stdout.encoding))
+                progress = json.loads(message)
                 self._savingProgress = progress["fraction"]
                 self.savingProgressChanged.emit()
 

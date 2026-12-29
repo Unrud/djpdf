@@ -34,7 +34,20 @@ Page {
         ]
         fileMode: FileDialog.OpenFiles
         currentFolder: StandardPaths.writableLocation(StandardPaths.HomeLocation)
-        onAccepted: { pagesModel.extend(selectedFiles) }
+        property real addProgress: 0
+
+        function addFiles(files, start) {
+            // Let the view draw between batches of pages.
+            const end = Math.min(start + 32, files.length)
+            pagesModel.extend(files.slice(start, end))
+            if (end < files.length) {
+                addProgress = end / files.length
+                Qt.callLater(addFiles, files, end)
+            } else {
+                addProgress = 0
+            }
+        }
+        onAccepted: { addFiles(selectedFiles.slice(), 0) }
     }
 
     FileDialog {
@@ -96,16 +109,19 @@ Page {
     }
 
     Popup {
+        readonly property bool adding: openDialog.addProgress > 0
+
+        id: progressDialog
         parent: stack
         anchors.centerIn: parent
         modal: true
         focus: true
-        visible: pagesModel.saving
+        visible: adding || pagesModel.saving
         closePolicy: Popup.NoAutoClose
         ColumnLayout {
             anchors.fill: parent
             Label {
-                text: N_("Saving…")
+                text: progressDialog.adding ? N_("Adding pages…") : N_("Saving…")
                 font.bold: true
                 horizontalAlignment: Text.AlignHCenter
                 Layout.fillWidth: true
@@ -113,12 +129,14 @@ Page {
             ProgressBar {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                value: pagesModel.savingProgress
+                value: progressDialog.adding ? openDialog.addProgress : pagesModel.savingProgress
+                indeterminate: pagesModel.saving && value === 0
                 topPadding: 15
                 bottomPadding: 15
             }
             Button {
                 text: N_("Cancel")
+                visible: pagesModel.saving
                 Layout.alignment: Qt.AlignRight
                 onClicked: { pagesModel.cancelSaving() }
                 enabled: pagesModel.savingCancelable
